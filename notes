@@ -1,0 +1,25 @@
+NOTES FROM HOME LAB 2026-10-15
+
+The goals for the day were to replace my home-router from Tele2 (Wifi Hub C2) to my new "Ubiquiti UniFi Dream Machine special edition" (UDM-SE) and also connect my new access point "Ubiquiti U7 Pro" to the new router.
+
+I started of by calling my ISP "Tele2" and asked them how to make a router replacement. They informed me to log into my home routers administration interface (the WiFi Hub C2) and set it into "Bridge mode" - which I did.
+So now the home router had turned into a simple "modem", and I connected the Ubiquity router with a CAT6 cable from the WAN port to the old home router (Wifi Hub C2) and started up the UDM-SE router.
+The UDM-SE informed me by it's display to go the administration interfaces webbpage (private network IP-adress). At first I had trouble connecting with my Brave-browser on my Ubuntu Desktop, but after I while I switched to my
+Brave-webbrowser on Windows 11 (I have dualboot on my laptop) and managed to set up the new router and get internet access from a CAT6-cable.
+
+Afterwards I connected another CAT6-cable (POE+) from the UDM-SE to my new access point (Ubiquiti U7 Pro) and immediatly the router recongized the unit and connected it. The UDM-SE also updated the router and the accesspoint to
+its latest firmware. Which I double-checked in the logs.
+
+Now my family was eager to get wifi so I created a new Wi-Fi network and made suret it worked for my familys devices. I also turned of the old Wi-Fi network (the old SSID) on the old home router and changed its default password
+to the administration interface.
+
+Every new password I made through this process is strong and stored in my password manager.
+
+After getting this done I started documenting this project on GitHub.
+
+My next steps are to:
+
+- learn to separate devices into VLAN:s
+- configure firewall rules between networks
+- test
+- explore security monitoring and log analysis
