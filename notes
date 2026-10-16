@@ -1,5 +1,6 @@
-NOTES FROM HOME LAB 2026-10-15
+# NOTES FROM HOME LAB 2026-10-15
 
+##  Replacing the new router and setting up the new acces point
 The goals for the day were to replace my home-router from Tele2 (Wifi Hub C2) to my new "Ubiquiti UniFi Dream Machine special edition" (UDM-SE) and also connect my new access point "Ubiquiti U7 Pro" to the new router.
 
 I started of by calling my ISP "Tele2" and asked them how to make a router replacement. They informed me to log into my home routers administration interface (the WiFi Hub C2) and set it into "Bridge mode" - which I did.
@@ -23,3 +24,42 @@ My next steps are to:
 - configure firewall rules between networks
 - test
 - explore security monitoring and log analysis
+
+# NOTES FROM HOME LAB 2026-10-16
+
+## Network segmentation
+Privacy note: The following SSID names used in this documentation are fictional examples. Actual network names have been replaced to protect the privacy of my home network.
+Today I continued setting up my home lab. I created three new networks in my new router (UDM-SE) to separate my trusted devices, IoT devices and guest devices.
+
+The networks I made:
+
+- Trusted - VLAN 10 - 192.168.10.0/24
+- IoT - VLAN 20 - 192.168.20.0/24
+- Guest - VLAN 30 - 192.168.30.0/24
+
+I also connected each network to its own Wi-Fi:
+
+- Tele2_xxxxxx --> Trusted
+- Home-IoT --> IoT
+- Home-Guest --> Guest
+
+I moved the existing Wi-Fi from Default to Trusted and I was curious what would happen to my laptop because it was connected to the Wi-Fi during the change. But my laptop
+kept its connection and still had internet access afterwards.
+
+I finished by enabling network isolation for IoT and Guest and both networks still allow internet access.
+
+# Testing
+I connected my phone to the Wi-Fi "Home-IoT" and it received the IP address 192.168.20.x and I also tested the internet access on the smartphone which was working.
+
+My laptop remained on the Trusted with the IP address 192.168.10.x and also had internet access.
+
+I have not yet tested if the isolation blocks traffic between the networks. I still need to verify that the security settings work as intended.
+
+## Next steps
+- Test isolation between the networks.
+- Connect a device to Home-Guest and test internet access.
+- Move my smart home devices to IoT.
+- Check if I need any special rules to access these devices from the network "Trusted".
+- Continue with firewall rules, security monitoring and log analysis.
+
+This is still a work in progress.
