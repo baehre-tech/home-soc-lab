@@ -29,6 +29,7 @@ My next steps are to:
 
 ## Network segmentation
 Privacy note: The following SSID names used in this documentation are fictional examples. Actual network names have been replaced to protect the privacy of my home network.
+
 Today I continued setting up my home lab. I created three new networks in my new router (UDM-SE) to separate my trusted devices, IoT devices and guest devices.
 
 The networks I made:
@@ -63,3 +64,33 @@ I have not yet tested if the isolation blocks traffic between the networks. I st
 - Continue with firewall rules, security monitoring and log analysis.
 
 This is still a work in progress.
+
+# NOTES FROM HOME LAB 2026-10-17
+
+## Testing network isolation
+
+Today I tested if the guest network was isolated from the "Trusted" network.
+I used two laptops for the test:
+
+- Laptop A was connected to the Trusted network with IP-address 192.168.10.x (running Windows 11)
+- Laptop B was connected to the Guest network with IP-adress 192.168.30.x (running Windows 11)
+
+I installed "Packet Sender" on both laptops and started a TCP server on the port 8765 on laptop A. I also had to create a temporary inbound rule in Windows Defender Firewall to allow the connection.
+
+First, I tested the connection while the network isolation was enabled on the Guest network, and that TCP-connection failed. So I temporarily disabled the Guest network isolation in the my
+routers (UDM-SE) administration interface and tested again. This time the TCP connection succeded!
+
+I then enabled the network isolation again and repeated the test, and as suspected the connection failed. This indicates that the Guest network isolation was blocking the TCP connection from the
+Guest network to the Trusted network on port 8765.
+
+After the test, I disabled the temporary Windows Firewall rule and stopped the TCP server in Packet Sender. Guest network isolation was now enabled again.
+
+## What I learned
+
+- A firewall rule does not create a listener - an application must listen on the port first.
+- Packet Sender can be used to start a TCP server without writing a PowerShell script.
+- The command "Test-NetConnection" can be used to check if at TCP connection succeds.
+- Testing with isolation both enabled and disabled helped me verify that the test worked and that isolation affected the result.
+
+This test only verified one TCP connection between the Guest and Trusted networks. More testing would be needed to verify other types of traffic and other network rules.
+
