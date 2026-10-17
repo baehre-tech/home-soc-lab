@@ -94,3 +94,28 @@ After the test, I disabled the temporary Windows Firewall rule and stopped the T
 
 This test only verified one TCP connection between the Guest and Trusted networks. More testing would be needed to verify other types of traffic and other network rules.
 
+## Screenshots
+
+1. Guest network isolation enabled
+Shows the Guest network configuration with network isolation enabled.
+![Guest network isolation enabled](screenshots/guest-isolation-enabled.png)
+
+2. Guest network isolation disabled
+Shows the configuration used for the comparison test with the network isolation temporarily disabled.
+![Guest network isolation disabled](screenshots/guest-isolation-disabled.png)
+
+3. TCP listener verification
+Powershell confirms that Packet Sender was listening on port 8765.
+![TCP listener verification](screenshots/tcp-listener-powershell.png)
+
+4. Packet sender
+Shows Packet Sender configured for the TCP test on port 8765.
+![Packet sender](screenshots/packet-sender.png)
+
+5. TCP connectivity test
+Shows the connection succeding with Guest isolation disabled and failing after isolation was enabled again.
+![TCP connectivity test](screenshots/tcp-test-before-after.png)
+
+6. Windows Defender Firewall rule
+Shows the temporary inbound rule used during testing. The rule was disabled after the test.
+![Windows Defender Firewall rule](screenshots/windows-firewall-rule-tcp.png)
