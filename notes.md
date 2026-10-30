@@ -119,3 +119,72 @@ Shows the connection succeding with Guest isolation disabled and failing after i
 6. Windows Defender Firewall rule
 Shows the temporary inbound rule used during testing. The rule was disabled after the test.
 ![Windows Defender Firewall rule](screenshots/windows-firewall-rule-tcp.png)
+
+# NOTES FROM HOME LAB 2026-10-30
+
+## Continue VLAN Isolation Testing
+
+### Goal
+
+The goal was to test how network isolation works between my three VLANs:
+
+- Trusted – VLAN 10
+- IoT – VLAN 20
+- Guest – VLAN 30
+
+I wanted to verify that isolated networks cannot communicate with each other, while also checking what happens when network isolation is disabled.
+
+### Test setup
+
+Again I used two Windows laptops:
+
+- Laptop A – TCP server using Packet Sender
+- Laptop B – TCP client using Packet Sender
+
+Again I used TCP port 8765 for the tests.
+
+Temporary Windows Defender Firewall inbound rules were created on the laptops. These rules allowed the laptop's IP address to connect to the other laptop (the test server).
+
+### Test method
+
+For each network direction, I performed two tests:
+
+1. Network isolation disabled – check if the connection works.
+2. Network isolation enabled – check if the connection is blocked.
+
+Again I used Packet Sender to send TCP packets and checked the traffic log.
+
+### Test results
+
+| Test | Direction | Isolation enabled | Result |
+|---|---|---|---|
+| 1 | Guest → Trusted | Yes | Blocked |
+| 2 | IoT → Trusted | Yes | Blocked |
+| 3 | Trusted → IoT | Yes | Blocked |
+| 4 | Trusted → Guest | Yes | Blocked |
+| 5 | IoT → Guest | Yes | Blocked |
+| 6 | Guest → IoT | Yes | Blocked |
+
+All six directions were also tested with isolation disabled and the connections worked in those tests.
+
+### Conclusion
+
+The tests showed that UniFi Network Isolation blocks communication between the tested VLANs.
+
+When isolation was disabled, the TCP connections worked. When isolation was enabled, the connections failed as expected.
+
+This confirms that the network segmentation is working as intended in these tests.
+
+### Cleanup
+
+- Network isolation was enabled again on IoT and Guest.
+- Temporary Windows Firewall rules were disabled.
+- Packet Sender was no longer needed for the tests.
+
+### What I learned
+
+- How VLANs separate devices into different networks.
+- How network isolation affects communication between VLANs.
+- Why it is important to test both directions of network communication.
+
+This is part of my ongoing Home SOC Lab project.
