@@ -188,3 +188,95 @@ This confirms that the network segmentation is working as intended in these test
 - Why it is important to test both directions of network communication.
 
 This is part of my ongoing Home SOC Lab project.
+
+# NOTES FROM HOME LAB 2026-11-17
+
+## IoT Device Migration
+
+### Goal
+
+My goal was to move my smart home devices and smart televisions to the IoT network (VLAN 20).
+
+I also wanted to check if I could still control these devices from my smartphone but connected to the Trusted network.
+
+### Devices moved to IoT
+
+I moved the following devices to the IoT network:
+
+- Samsung smart TVs
+- Philips smart TVs
+- Philips Hue Bridge
+- Yale Connect
+- X-Sense SBS50 Base Station
+- Amazon Echo
+
+One Samsung TV is connected through Ethernet and was moved from Default to IoT by changing the network configuration on port 3 of the UDM-SE. The Philips Hue Bridge was also moved by changing port 4 from Default to IoT.
+
+The other devices were connected to the IoT Wi-Fi network.
+
+### Testing
+
+After moving the devices, I tested their functionality.
+
+The following tests were successful:
+
+- Samsung TV: Tested internet access and 4K streaming.
+- Philips Hue: Changed light brightness through the app.
+- Yale Connect: Locked and unlocked the door through the app.
+- X-Sense: Changed the base station speaker volume and confirmed that it responded.
+- Amazon Echo: Confirmed that it could be accessed through the Alexa app.
+
+I also connected my smartphone to the Trusted network and tested the smart home applications again.
+
+All tested functions worked as expected.
+
+No custom firewall rules were created during these tests.
+
+### Network Observations
+
+All the migrated devices received IP addresses from the IoT subnet (192.168.20.0/24).
+
+The UDM-SE and U7 Pro remain on the Default network.
+
+My FTX ventilation unit is normally disconnected from the network. It is only connected temporarily manually with ethernet cable for software updates or configuration.
+
+### Hue Sync Integration
+
+The Samsung 55-inch TV uses the Philips Hue Sync TV app together with the Philips Hue Bridge.
+
+This integration requires communication between the TV and the Hue Bridge.
+
+The exact ports and protocols have not yet been investigated.
+
+### Result
+
+The main smart home devices and televisions are now connected to the IoT network.
+
+The smart home-applications were tested from the Trusted network and worked as expected.
+
+This is an important step in improving network segmentation in my Home SOC Lab.
+
+## Network Security Planning
+
+Today I also started defining the communication policy for the different VLANs.
+
+The main principles are:
+
+- Trusted devices should only access IoT devices when needed.
+- IoT devices should not initiate communication to Trusted.
+- IoT devices should be isolated from each other by default.
+- Guest devices should only have internet access.
+- Network administration should be restricted to selected trusted devices.
+
+A communication matrix was created as the basis for future firewall configuration.
+
+The policy is documented separately in `network/network-security-policy.md`.
+
+### Next Steps
+
+- Review existing UniFi firewall rules.
+- Compare the current configuration with the communication matrix.
+- Implement and test the required firewall rules.
+- Start planning the Wazuh installation.
+
+The Wazuh server will initially run on a separate laptop connected to the Trusted network.
