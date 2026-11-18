@@ -193,6 +193,8 @@ This is part of my ongoing Home SOC Lab project.
 
 ## IoT Device Migration
 
+![Home SOC Lab Network Topology](screenshots/network-topology.png)
+
 ### Goal
 
 My goal was to move my smart home devices and smart televisions to the IoT network (VLAN 20).
@@ -230,6 +232,8 @@ I also connected my smartphone to the Trusted network and tested the smart home 
 
 All tested functions worked as expected.
 
+![Trusted Network](screenshots/trusted-network.png)
+
 No custom firewall rules were created during these tests.
 
 ### Network Observations
@@ -239,6 +243,8 @@ All the migrated devices received IP addresses from the IoT subnet (192.168.20.0
 The UDM-SE and U7 Pro remain on the Default network.
 
 My FTX ventilation unit is normally disconnected from the network. It is only connected temporarily manually with ethernet cable for software updates or configuration.
+
+![IoT Network](screenshots/iot-network.png)
 
 ### Hue Sync Integration
 
