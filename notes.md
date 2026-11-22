@@ -286,3 +286,12 @@ The policy is documented separately in `network/network-security-policy.md`.
 - Start planning the Wazuh installation.
 
 The Wazuh server will initially run on a separate laptop connected to the Trusted network.
+
+# NOTES FROM HOME LAB 2026-11-22
+
+## Firewall Review
+
+- Reviewed the existing UniFi Zone-Based Firewall policies.
+- Confirmed that all networks are assigned to the Internal zone.
+- Reviewed the automatically generated isolation policy for IoT and Guest networks.
+- No custom firewall policies were created or changed.
