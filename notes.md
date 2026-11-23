@@ -291,6 +291,62 @@ The Wazuh server will initially run on a separate laptop connected to the Truste
 
 ## Firewall Review
 
+# NOTES FROM HOME LAB 2026-11-23
+
+## Wazuh Server Setup
+
+Today I started setting up my Wazuh server.
+
+I created a virtual machine in VirtualBox and installed Ubuntu Server 26.04.1 LTS.
+
+### VM Configuration
+
+- Ubuntu Server 26.04.1 LTS
+- 8 GB RAM
+- 4 CPU cores
+- 80 GB virtual disk
+- Bridged network connection
+- Trusted network (VLAN 10)
+
+![Wazuh VM configuration](screenshots/2026-11-23-wazuh-vm-configuration.png)
+
+### Setup
+
+After the installation, I updated Ubuntu and installed the VirtualBox guest utilities.
+
+I also installed and enabled OpenSSH Server.
+
+### Testing SSH
+
+I connected to the Ubuntu server from Windows PowerShell using SSH.
+
+The connection worked successfully.
+
+![SSH connection from Windows PowerShell](screenshots/2026-11-23-ssh-connection-windows-powershell.png)
+
+This confirmed that:
+
+- The VM had network access.
+- The VM was connected to the Trusted network.
+- SSH was working.
+
+### Network Configuration
+
+The server received the IP address 192.168.10.111 through DHCP.
+
+I tried to find the VM in the UniFi client list to create a DHCP reservation, but it did not appear.
+
+I will review the IP configuration before continuing.
+
+### Next Steps
+
+- Configure a stable IP address.
+- Install Wazuh.
+- Configure log collection.
+- Start testing security monitoring.
+
+The Wazuh installation has not started yet.
+
 - Reviewed the existing UniFi Zone-Based Firewall policies.
 - Confirmed that all networks are assigned to the Internal zone.
 - Reviewed the automatically generated isolation policy for IoT and Guest networks.
