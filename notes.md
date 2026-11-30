@@ -351,3 +351,120 @@ The Wazuh installation has not started yet.
 - Confirmed that all networks are assigned to the Internal zone.
 - Reviewed the automatically generated isolation policy for IoT and Guest networks.
 - No custom firewall policies were created or changed.
+
+# NOTES FROM HOME LAB 2026-11-30
+
+## SSD Upgrade and Windows Migration
+
+### Goal
+
+Today I upgraded the SSD in my lab-laptop.
+
+The old SSD was a 256 GB Samsung NVMe drive. I wanted to replace it with a new 1 TB Ediloca NVMe SSD.
+
+I also wanted to keep my existing Windows 11 installation instead of installing Windows again.
+
+### Hardware
+
+- Old SSD: Samsung PM991 NVMe 256 GB
+- New SSD: Ediloca EN680E NVMe 1 TB
+- USB enclosure: AXFEE M.2 NVMe USB 3.1
+
+### Preparation
+
+Before starting, I checked Windows Update and installed the available updates.
+
+I also made sure that BitLocker was not enabled on the laptop.
+
+I installed Macrium Reflect Home and started a 30-day trial.
+
+The new SSD was connected through the USB enclosure.
+
+### Disk Cloning
+
+On my main-laptop I had done this sane procedure a couple of months before so I knew what to do.
+I used Macrium Reflect to clone the old SSD to the new SSD.
+
+The original disk contained four partitions:
+
+- EFI – 100 MB
+- MSR – 16 MB
+- Windows (C:) – 237.73 GB
+- Recovery – 644 MB
+
+I copied all four partitions to the new SSD.
+
+I also moved the Recovery partition to the end of the disk using the "Float Right" option.
+
+This allowed me to use "Fill Space" to extend the Windows partition.
+
+The new partition layout became:
+
+- EFI – 100 MB
+- MSR – 16 MB
+- Windows (C:) – 953.13 GB
+- Recovery – 644 MB
+
+![Macrium partition layout](screenshots/2026-11-30-macrium-partition-layout.png)
+
+### Clone Result
+
+Macrium Reflect completed the cloning successfully.
+
+The cloning took 12 minutes and 16 seconds.
+
+![Macrium clone completed](screenshots/2026-11-30-macrium-clone-completed.png)
+
+### SSD Replacement
+
+After the cloning was finished, I shut down the laptop and replaced the old Samsung SSD with the new Ediloca SSD.
+
+I started the laptop and Windows 11 booted successfully.
+
+### Verification
+
+I checked the new SSD in Windows Disk Management.
+
+The new disk was detected correctly and all partitions were present.
+
+![Windows Disk Management](screenshots/2026-11-30-disk-management-after-upgrade.png)
+
+I also checked Task Manager and Device Manager.
+
+Task Manager showed:
+
+- EDILOCA EN680E 1TB
+- SSD (NVMe)
+- System disk: Yes
+- Page file: Yes
+- Capacity: 954 GB
+
+![New SSD in Task Manager](screenshots/2026-11-30-task-manager-new-ssd.png)
+
+Device Manager also detected the new SSD without any visible warning symbols.
+
+### Conclusion
+
+The SSD upgrade and Windows migration were successful.
+
+Windows 11 is now running from the new 1 TB NVMe SSD.
+
+The Windows partition was extended from 237.73 GB to 953.13 GB.
+
+I kept the original Samsung SSD as a backup.
+
+### What I practiced and reinforced
+
+- Practiced cloning a Windows system disk using Macrium Reflect.
+- Reinforced my understanding of EFI, MSR, Windows and Recovery partitions.
+- Practiced moving partitions and managing available disk space.
+- Verified that Windows was running successfully from the new NVMe SSD.
+
+This was a useful hardware upgrade for my Home SOC Lab laptop.
+
+### Next Steps
+
+- Continue with the Wazuh server setup.
+- Install Wazuh.
+- Configure log collection.
+- Start testing security monitoring.
