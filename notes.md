@@ -291,6 +291,11 @@ The Wazuh server will initially run on a separate laptop connected to the Truste
 
 ## Firewall Review
 
+- Reviewed the existing UniFi Zone-Based Firewall policies.
+- Confirmed that all networks are assigned to the Internal zone.
+- Reviewed the automatically generated isolation policy for IoT and Guest networks.
+- No custom firewall policies were created or changed.
+
 # NOTES FROM HOME LAB 2026-11-23
 
 ## Wazuh Server Setup
