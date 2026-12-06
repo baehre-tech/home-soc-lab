@@ -1,6 +1,6 @@
-**Version:** 1.0
+**Version:** 1.1
 **Status:** Draft
-**Last reviewed:** 2026-11-17
+**Last reviewed:** 2026-12-06
 
 # Network Security Policy
 
@@ -125,32 +125,53 @@ Important principles:
 
 ## 7. Wazuh
 
-The initial Wazuh server will run on a separate laptop connected to the Trusted network.
+The initial Wazuh server environment runs as an Ubuntu Server virtual machine in VirtualBox on a dedicated lab laptop connected to the Trusted network.
 
-The laptop will have at least:
-
+The host laptop provides:
 - Windows 11 Pro
 - 32 GB RAM
-- 256 GB SSD
+- 1 TB SSD
 
-A Linux virtual machine is planned for the Wazuh installation.
+The virtual machine is configured with:
+- Ubuntu Server 26.04.1 LTS
+- 8 GB RAM
+- 4 CPU cores
+- 80 GB virtual disk
+- Bridged network connection on the Trusted network
+
+An initial Wazuh All-in-One installation was attempted but did not complete successfully.
+
+The installation attempt and troubleshooting are documented in "notes.md".
 
 A separate server VLAN may be considered in the future.
 
 ## 8. Implementation Status
 
-Network segmentation and initial VLAN isolation tests have been completed.
+The following work has been completed:
 
-The communication principles have been defined, but the corresponding firewall policy has not yet been fully implemented.
+- Network segmentation into Default, Trusted, IoT and Guest VLANs.
+- Initial VLAN isolation tests in both communication directions.
+- TCP connectivity tests using Packet Sender.
+- Migration of selected smart home devices to the IoT network.
+- Functional testing of selected IoT devices from a smartphone connected to Trusted.
+- Initial review of existing UniFi Zone-Based Firewall policies.
+- Preparation of the Ubuntu Server virtual machine for Wazuh.
 
-The next steps are:
+The VLAN isolation tests confirmed that the tested connections were successful when isolation was disabled and blocked when isolation was enabled.
 
-1. Review existing UniFi firewall rules.
-2. Compare the current configuration with this policy.
-3. Identify required changes and exceptions.
-4. Implement and test the changes.
-5. Investigate client isolation within the IoT network.
-6. Update this document when the implementation is complete.
+The existing UniFi firewall policies have been reviewed, but no custom firewall rules have been created or modified.
+
+The communication principles in this document describe the intended policy. They have not yet been fully implemented as custom firewall rules.
+
+### Next steps
+
+1. Compare the current firewall configuration with this policy.
+2. Identify required changes and exceptions.
+3. Implement and test the required firewall rules.
+4. Investigate client isolation within the IoT network.
+5. Investigate the communication requirements for the Hue TV Sync integration.
+6. Continue troubleshooting and complete the Wazuh installation.
+7. Update this document as the implementation progresses.
 
 ## 9. Project Status
 
