@@ -468,3 +468,102 @@ This was a useful hardware upgrade for my Home SOC Lab laptop.
 - Install Wazuh.
 - Configure log collection.
 - Start testing security monitoring.
+
+# NOTES FROM HOME LAB 2026-12-02
+
+## Wazuh Installation Attempt
+
+### Goal
+
+The goal was to install Wazuh as an All-in-One deployment on my Ubuntu Server virtual machine.
+
+The installation was intended to provide a central platform for security monitoring and log analysis in my Home SOC Lab.
+
+### Test environment
+
+- Ubuntu Server 26.04.1 LTS
+- Wazuh version 4.14.11
+- VirtualBox virtual machine
+- 8 GB RAM
+- 4 CPU cores
+- 80 GB virtual disk
+- Bridged network connection on the Trusted network
+- SSH access from the Windows 11 lab laptop
+
+### Installation
+
+I downloaded the official Wazuh Installation Assistant for version 4.14 and verified that it reported version 4.14.11.
+
+I started the All-in-One installation over SSH using:
+
+sudo bash wazuh-install.sh -a
+
+The installation proceeded through several stages:
+
+- Wazuh Indexer installation and configuration
+- Wazuh Manager installation
+- Filebeat installation and configuration
+- Wazuh Dashboard installation and configuration
+
+The Indexer started successfully. The OpenSearch cluster reported a GREEN status with one node.
+
+The Wazuh Manager service also started and reported that startup was completed.
+
+### Installation issue
+
+The installation assistant eventually reported the following error:
+
+"ERROR: User wazuh is not registered in Wazuh API"
+
+After this error, the installation assistant automatically started removing the installed components.
+
+The cleanup completed and removed:
+
+- Wazuh Manager
+- Wazuh Indexer
+- Filebeat
+- Wazuh Dashboard
+
+The installation was therefore unsuccessful, and no working Wazuh Dashboard was established.
+
+### Troubleshooting
+
+I reviewed the installation log and the systemd journal for the Wazuh Manager service.
+
+The logs confirmed that:
+
+- The OpenSearch cluster had reached GREEN status.
+- The internal users configuration was updated successfully.
+- The Wazuh Manager service started and reported "Completed".
+- The installation assistant subsequently failed its API user check.
+
+I also observed Linux kernel messages in the VM console reporting RCU stalls and CPU soft lockups.
+
+These messages may indicate a virtual machine or kernel responsiveness issue. However, I have not established whether they contributed to the Wazuh API error.
+
+Opening a second SSH session did not itself provide evidence of a connection conflict.
+
+### Result
+
+The Wazuh installation did not complete successfully.
+
+The troubleshooting identified the API user registration check as the point where the installation assistant stopped. The exact root cause remains unknown.
+
+The failed installation was automatically removed by the installation assistant.
+
+### Lessons learned
+
+- How the Wazuh All-in-One installation process is structured.
+- How to inspect installation logs and systemd service logs.
+- How to check OpenSearch cluster health.
+- How an installation assistant can automatically roll back an unsuccessful installation.
+- Why it is important to distinguish between observed errors and confirmed root causes.
+
+### Next steps
+
+- Review the installation findings.
+- Prepare a new virtual machine using another version of Ubuntu Server (24.04 LTS.)
+- Review VirtualBox configuration and VM resource allocation.
+- Attempt a fresh Wazuh installation.
+- Verify that all Wazuh components start correctly.
+- Continue with agent deployment and security monitoring.
