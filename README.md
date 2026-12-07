@@ -15,7 +15,7 @@ The goal is to create an environment where I can learn, experiment, test securit
 
 ## Lab environment
 
-The lab is built around a UniFi network infrastructure with separate networks for trusted devices, IoT devices and guest devices.
+The lab is built around a Ubiquiti UniFi network infrastructure with separate networks for trusted devices, IoT devices and guest devices.
 
 A dedicated lab laptop runs VirtualBox and is used to host the Linux-based Wazuh server environment.
 
@@ -25,14 +25,19 @@ A dedicated lab laptop runs VirtualBox and is used to host the Linux-based Wazuh
 - Tested network isolation between VLANs in both directions.
 - Migrated smart home devices to the IoT network.
 - Reviewed existing UniFi firewall policies.
-- Prepared an Ubuntu Server virtual machine for Wazuh.
+- Deployed Wazuh 4.14.11 as an all-in-one installation on Ubuntu Server 24.04.5 LTS.
+- Verified Wazuh services and Indexer cluster health.
+- Installed and enrolled a Windows 11 Pro endpoint.
+- Confirmed active agent communication and initial system inventory collection.
+- Completed an initial CIS Security Configuration Assessment of the Windows endpoint.
 
 ## Work in progress
 
 - Reviewing and refining firewall policies.
-- Completing the Wazuh installation.
-- Planning log collection and endpoint monitoring.
-- Learning security event analysis and incident response.
+- Investigating selected CIS benchmark findings.
+- Testing File Integrity Monitoring (FIM).
+- Exploring security alerts, event analysis and vulnerability detection.
+- Learning incident investigation and MITRE ATT&CK mapping.
 
 ## Documentation
 
