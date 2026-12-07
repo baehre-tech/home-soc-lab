@@ -572,3 +572,140 @@ The failed installation was automatically removed by the installation assistant.
 - Attempt a fresh Wazuh installation.
 - Verify that all Wazuh components start correctly.
 - Continue with agent deployment and security monitoring.
+
+# NOTES FROM HOME LAB 2026-12-07
+
+## Wazuh Server Deployment and Windows Endpoint Onboarding
+
+### Goal
+
+The goal was to deploy a working Wazuh server in my Home SOC Lab and connect a Windows endpoint for centralized security monitoring.
+
+I created a separate virtual machine for the new installation, keeping the previous Wazuh VM unchanged.
+
+### Wazuh Server VM Configuration
+
+The new virtual machine was configured with:
+
+- Ubuntu Server 24.04.5 LTS
+- 8 GB RAM
+- 4 CPU cores
+- 80 GB dynamically allocated virtual disk
+- Bridged network connection
+- Trusted network (VLAN 10)
+
+The server hostname is `wazuh-server-24`.
+
+The server received an IP address through DHCP on the Trusted network.
+
+### Wazuh Installation
+
+I updated the Ubuntu system and installed the required dependencies before downloading the official Wazuh installation assistant.
+
+I installed the Wazuh all-in-one deployment, including:
+
+- Wazuh Indexer
+- Wazuh Manager
+- Wazuh Dashboard
+- Filebeat
+
+The installation completed successfully and the Dashboard became accessible from my Windows laptop.
+
+### Server Verification
+
+After installation, I verified that all four services were running:
+
+- Wazuh Indexer
+- Wazuh Manager
+- Wazuh Dashboard
+- Filebeat
+
+All services reported `active`.
+
+![Wazuh server services](screenshots/2026-12-07-wazuh-server-health.png)
+
+I also checked the Indexer cluster health. The cluster returned the status `green`, with one active node and no unassigned shards.
+
+![Wazuh Indexer cluster health](screenshots/2026-12-07-wazuh-cluster-health.png)
+
+The Wazuh API was also shown as `Online` in the Dashboard.
+
+### Windows Endpoint Onboarding
+
+I used the Wazuh Dashboard deployment wizard to generate the Windows agent installation command.
+
+I installed Wazuh Agent 4.14.11 on my Windows 11 Pro lab laptop.
+
+The agent was configured with:
+
+- Agent name: `lab-laptop`
+- Group: `default`
+- Wazuh server: Trusted network
+
+After installation, I started the Wazuh service and verified the connection in the Dashboard.
+
+The agent appeared with status `Active`.
+
+![Wazuh Windows agent active](screenshots/2026-12-07-wazuh-agent-active.png)
+
+### Initial Endpoint Inventory
+
+The agent successfully reported system information to the Wazuh server.
+
+The collected inventory included:
+
+- Operating system
+- CPU information
+- Memory
+- Host information
+
+This confirmed that the endpoint was communicating with the Wazuh server and that system inventory collection was working.
+
+### Initial Security Configuration Assessment
+
+I opened the Configuration Assessment section for the Windows endpoint.
+
+Wazuh had completed an initial scan using:
+
+`CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0`
+
+The initial results were:
+
+| Result | Count |
+|---|---:|
+| Passed | 116 |
+| Failed | 357 |
+| Not applicable | 9 |
+| Total checks | 482 |
+| Compliance score | 24% |
+
+![Wazuh CIS assessment](screenshots/2026-12-07-wazuh-cis-assessment.png)
+
+These results provide an initial security configuration baseline for the Windows endpoint.
+
+The failed checks have not yet been investigated or remediated. They will be reviewed in a separate session.
+
+### Other Initial Observations
+
+- Vulnerability Detection currently showed zero findings in the Dashboard.
+- File Integrity Monitoring showed no recent events at the time of the check.
+
+These are initial observations, not proof that the endpoint is free from vulnerabilities or that all monitoring scenarios have been tested.
+
+### Result
+
+The Wazuh all-in-one server was successfully deployed on Ubuntu Server 24.04.5 LTS.
+
+A Windows 11 Pro endpoint was installed, enrolled and confirmed active in the Wazuh Dashboard.
+
+System inventory collection and the initial CIS Security Configuration Assessment were also verified.
+
+This establishes the first working endpoint monitoring setup in my Home SOC Lab.
+
+### Next Steps
+
+- Review selected failed CIS benchmark checks.
+- Investigate and document relevant security configuration findings.
+- Test File Integrity Monitoring by monitoring selected files and observing changes.
+- Generate and investigate controlled security events.
+- Continue exploring Wazuh alert analysis and MITRE ATT&CK mapping.
