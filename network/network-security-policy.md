@@ -1,14 +1,12 @@
-**Version:** 1.1
-**Status:** Draft
-**Last reviewed:** 2026-12-06
+**Version:** 1.1  
+**Status:** Draft  
+**Last reviewed:** 2026-12-07
 
 # Network Security Policy
 
-This document describes the intended network structure,
-security principles and communication rules for my home lab.
+This document describes the intended network structure, security principles and communication rules for my home lab.
 
-The policy may change as the lab develops and new requirements
-are identified.
+The policy may change as the lab develops and new requirements are identified.
 
 ## 1. Purpose
 
@@ -125,23 +123,32 @@ Important principles:
 
 ## 7. Wazuh
 
-The initial Wazuh server environment runs as an Ubuntu Server virtual machine in VirtualBox on a dedicated lab laptop connected to the Trusted network.
+The Wazuh server runs as an Ubuntu Server virtual machine in VirtualBox on a dedicated lab laptop connected to the Trusted network.
 
 The host laptop provides:
 - Windows 11 Pro
 - 32 GB RAM
 - 1 TB SSD
 
-The virtual machine is configured with:
-- Ubuntu Server 26.04.1 LTS
+The current virtual machine is configured with:
+- Ubuntu Server 24.04.5 LTS
 - 8 GB RAM
 - 4 CPU cores
-- 80 GB virtual disk
+- 80 GB dynamically allocated virtual disk
 - Bridged network connection on the Trusted network
 
-An initial Wazuh All-in-One installation was attempted but did not complete successfully.
+Wazuh 4.14.11 has been deployed as an all-in-one installation, including:
 
-The installation attempt and troubleshooting are documented in "notes.md".
+- Wazuh Indexer
+- Wazuh Manager
+- Wazuh Dashboard
+- Filebeat
+
+The installation was completed successfully. All four services were verified as active, and the Indexer cluster reported a green health status.
+
+A Windows 11 Pro endpoint has also been enrolled as a Wazuh agent. The agent is reporting to the server and has been confirmed active in the Dashboard.
+
+The Wazuh server and the enrolled endpoint currently reside on the Trusted network.
 
 A separate server VLAN may be considered in the future.
 
@@ -155,7 +162,11 @@ The following work has been completed:
 - Migration of selected smart home devices to the IoT network.
 - Functional testing of selected IoT devices from a smartphone connected to Trusted.
 - Initial review of existing UniFi Zone-Based Firewall policies.
-- Preparation of the Ubuntu Server virtual machine for Wazuh.
+- Deployment of Wazuh 4.14.11 on Ubuntu Server 24.04.5 LTS.
+- Verification of Wazuh services and Indexer cluster health.
+- Installation and enrollment of a Windows 11 Pro Wazuh agent.
+- Verification of active agent communication and initial system inventory collection.
+- Initial CIS Security Configuration Assessment of the Windows endpoint.
 
 The VLAN isolation tests confirmed that the tested connections were successful when isolation was disabled and blocked when isolation was enabled.
 
@@ -170,11 +181,14 @@ The communication principles in this document describe the intended policy. They
 3. Implement and test the required firewall rules.
 4. Investigate client isolation within the IoT network.
 5. Investigate the communication requirements for the Hue TV Sync integration.
-6. Continue troubleshooting and complete the Wazuh installation.
-7. Update this document as the implementation progresses.
+6. Review selected CIS benchmark findings on the Windows endpoint.
+7. Test File Integrity Monitoring and investigate generated security events.
+8. Continue exploring Wazuh alert analysis and MITRE ATT&CK mapping.
 
 ## 9. Project Status
 
-The network foundation and initial IoT migration are completed.
+The network foundation, initial IoT migration and initial VLAN isolation tests have been completed.
 
-The next major project phase is firewall review, followed by Wazuh installation and security monitoring.
+Wazuh is now deployed and operational, with a Windows endpoint successfully enrolled for security monitoring.
+
+The next major project phase is to refine and test the firewall policy while continuing to develop endpoint monitoring and security event analysis.
